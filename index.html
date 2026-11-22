@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Working title until the name is cleared. Kept out of search until then:
+     the waitlist test runs on links, not search. Remove noindex at launch. -->
+<meta name="robots" content="noindex">
+<title>Night ink: a journal that makes you decide</title>
+<meta name="description" content="A nightly journal on the paper-notebook method. Every open task gets a decision before the day closes. Not open yet: join the waitlist.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12141b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,100;1,9..144,300..500,100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Night ink, copied from the app's globals.css so the page and the product
+     are one notebook. light-dark() follows the visitor's setting. */
+  :root {
+    color-scheme: light dark;
+    --paper: light-dark(#f2ecdf, #12141b);
+    --ink: light-dark(#23201b, #ece6da);
+    --ink-2: light-dark(#5e564b, #a69e90);
+    --ink-3: light-dark(#665e52, #958d80);
+    --line: light-dark(rgba(84, 62, 32, 0.16), rgba(236, 230, 218, 0.13));
+    --dot: light-dark(rgba(96, 80, 54, 0.26), rgba(236, 230, 218, 0.18));
+    --well: light-dark(rgba(84, 62, 32, 0.07), rgba(5, 6, 10, 0.36));
+    --well-rim: inset 0 1px 2px light-dark(rgba(84, 62, 32, 0.16), rgba(0, 0, 0, 0.5)),
+      inset 0 -1px 0 light-dark(rgba(255, 255, 255, 0.65), rgba(255, 240, 215, 0.07));
+    --chip: light-dark(rgba(84, 62, 32, 0.07), rgba(255, 244, 228, 0.075));
+    --lens: light-dark(rgba(255, 255, 255, 0.84), rgba(255, 244, 228, 0.12));
+    --glass: light-dark(rgba(255, 252, 246, 0.6), rgba(30, 33, 44, 0.62));
+    --glass-rim: inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.96), rgba(255, 239, 214, 0.5)),
+      inset 0 0 0 1px light-dark(rgba(84, 62, 32, 0.1), rgba(255, 239, 214, 0.08));
+    --glass-shadow: 0 21px 42px -15px light-dark(rgba(84, 60, 28, 0.32), rgba(0, 0, 0, 0.72));
+    --ring: light-dark(rgba(35, 32, 27, 0.3), rgba(236, 230, 218, 0.3));
+    --accent: #e8a94b;
+    --on-accent: #1c1306;
+    --accent-ink: light-dark(#8a5208, #e8a94b);
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* The paper: a dot grid on a 26px rhythm under a fine grain, fixed. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url(paper-grain.png),
+      radial-gradient(circle at 13px 13px, var(--dot) 0, var(--dot) 0.7px, transparent 1.25px);
+    background-size: 384px 384px, 26px 26px;
+  }
+  .serif { font-family: var(--serif); font-variation-settings: "SOFT" 100, "WONK" 0; }
+  main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 48px);
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .wordmark { font-size: 1.75rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1; }
+  .pill {
+    font-size: 0.875rem; color: var(--ink-2);
+    background: var(--chip); border-radius: 999px; padding: 6px 12px;
+  }
+
+  .hero { margin-top: 12vh; }
+  h1 {
+    font-family: var(--serif); font-variation-settings: "SOFT" 100, "WONK" 0;
+    font-weight: 340; font-size: clamp(2.5rem, 10vw, 3.5rem);
+    line-height: 1.04; letter-spacing: -0.025em; margin: 0; text-wrap: balance;
+  }
+  .lede { margin: 20px 0 0; color: var(--ink-2); font-size: 1.1875rem; line-height: 1.55; text-wrap: pretty; }
+  .ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0;
+    font: 600 1.0625rem/1 var(--sans); cursor: pointer; text-decoration: none;
+  }
+  .btn-accent { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 24px -10px rgba(232, 169, 75, 0.7); }
+  .btn-quiet { background: var(--chip); color: var(--ink); }
+  .btn:active { transform: translateY(1px); }
+
+  /* The ritual card, drawn in the app's own glass. Example content only. */
+  .stage { margin-top: 64px; }
+  .card {
+    background: var(--glass); box-shadow: var(--glass-rim), var(--glass-shadow);
+    backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    border-radius: 28px; padding: 22px 20px 18px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: baseline; color: var(--ink-2); font-size: 0.9375rem; }
+  .card-top .serif { font-style: italic; font-size: 1.1875rem; color: var(--ink); }
+  .task { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; margin-top: 0.7em; }
+  .task-text { font-size: 1.375rem; line-height: 1.35; }
+  .moved { margin-top: 6px; color: var(--accent-ink); font-size: 0.9375rem; font-weight: 500; }
+  .reflect-q { margin-top: 10px; color: var(--ink-2); font-size: 0.9375rem; font-style: italic; font-family: var(--serif); }
+  .choices { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .choice {
+    background: var(--well); box-shadow: var(--well-rim); border-radius: 18px;
+    min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    font-size: 0.9375rem; color: var(--ink);
+  }
+  .choice b { font-family: ui-monospace, "SF Mono", monospace; font-weight: 400; color: var(--ink-2); }
+  .choice small { font-size: 0.75rem; color: var(--accent-ink); font-weight: 500; }
+  .caption { margin: 14px 4px 0; color: var(--ink-3); font-size: 0.875rem; text-align: center; }
+
+  section { margin-top: 88px; }
+  h2 {
+    font-family: var(--serif); font-variation-settings: "SOFT" 100, "WONK" 0;
+    font-weight: 360; font-size: 2rem; line-height: 1.15; letter-spacing: -0.015em; margin: 0; text-wrap: balance;
+  }
+  .kicker { font-family: var(--serif); font-style: italic; color: var(--ink-2); font-size: 1.1875rem; margin: 0 0 8px; }
+  .rules { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 18px; }
+  .rules li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; }
+  .rules .mark { font-family: ui-monospace, "SF Mono", monospace; color: var(--ink-2); text-align: center; line-height: 1.6; }
+  .rules strong { font-weight: 600; }
+  .rules p { margin: 0; color: var(--ink-2); }
+
+  .features { display: grid; gap: 14px; margin-top: 24px; }
+  .feature { background: var(--chip); border-radius: 22px; padding: 20px; }
+  .feature h3 { font-family: var(--serif); font-variation-settings: "SOFT" 100, "WONK" 0; font-weight: 400; font-size: 1.375rem; margin: 0; }
+  .feature p { margin: 6px 0 0; color: var(--ink-2); }
+  .feature .tag { display: inline-block; margin-top: 10px; font-size: 0.8125rem; color: var(--accent-ink); font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
+
+  .proof { font-family: var(--serif); font-style: italic; font-size: 1.5rem; line-height: 1.4; color: var(--ink); text-wrap: balance; margin: 0; }
+  .proof-by { margin-top: 10px; color: var(--ink-3); font-size: 0.9375rem; }
+
+  .plans { display: grid; gap: 14px; margin-top: 24px; }
+  @media (min-width: 560px) { .plans { grid-template-columns: 1fr 1fr; } }
+  .plan { border-radius: 24px; padding: 22px 20px; background: var(--chip); }
+  .plan.plus { background: var(--glass); box-shadow: var(--glass-rim), var(--glass-shadow); }
+  .plan h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 1.375rem; font-variation-settings: "SOFT" 100, "WONK" 0; }
+  .price { margin-top: 6px; font-size: 2rem; font-family: var(--serif); font-weight: 340; letter-spacing: -0.02em; }
+  .price small { font-family: var(--sans); font-size: 0.9375rem; color: var(--ink-2); letter-spacing: 0; }
+  .plan ul { margin: 14px 0 0; padding-left: 1.1em; color: var(--ink-2); }
+  .plan li { margin: 4px 0; }
+  .plan .btn { width: 100%; margin-top: 18px; }
+  .fine { margin-top: 10px; color: var(--ink-3); font-size: 0.875rem; text-align: center; }
+
+  details { border-top: 1px solid var(--line); padding: 16px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 500; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--ink-3); font-weight: 400; }
+  details[open] summary::after { content: "\2212"; }
+  details p { margin: 10px 0 0; color: var(--ink-2); }
+
+  footer { margin-top: 72px; color: var(--ink-3); font-size: 0.875rem; text-align: center; }
+  .noscript { color: var(--ink-2); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="wordmark serif" data-name>night ink</span>
+    <span class="pill">Not open yet</span>
+  </header>
+
+  <div class="hero">
+    <h1>A journal that makes you decide.</h1>
+    <p class="lede">Every night, each open task gets a decision: done, moved forward, scheduled, or struck. Nothing carries over on its own. It's the paper-notebook method, with the paper taken out and the honesty kept in.</p>
+    <div class="ctas">
+      <button class="btn btn-accent" type="button" data-join="waitlist">Join the waitlist</button>
+      <a class="btn btn-quiet" href="#plans">See the price</a>
+    </div>
+  </div>
+
+  <div class="stage" aria-label="An example of the evening ritual">
+    <div class="card" role="img" aria-label="Example ritual card: the task 'Clean office', moved ten times, with four choices: done, migrate, schedule, strike.">
+      <div class="card-top"><span class="serif">Tonight</span><span>2 of 3</span></div>
+      <div class="task"><span class="dot" aria-hidden="true"></span>
+        <div>
+          <div class="task-text">Clean office</div>
+          <div class="moved">moved 10 times</div>
+          <div class="reflect-q">Sunday's read asked: what in there don't you want to handle?</div>
+        </div>
+      </div>
+      <div class="choices" aria-hidden="true">
+        <div class="choice"><b>x</b>Done</div>
+        <div class="choice"><b>&gt;</b>Migrate<small>11th time</small></div>
+        <div class="choice"><b>&lt;</b>Schedule</div>
+        <div class="choice"><b>~</b>Strike</div>
+      </div>
+    </div>
+    <p class="caption">The evening pass. Moving a task gets heavier every time you do it.</p>
+  </div>
+
+  <section>
+    <p class="kicker">The one law</p>
+    <h2>Digital tools let work pile up quietly. This one won't.</h2>
+    <ul class="rules">
+      <li><span class="mark" aria-hidden="true">&bull;</span><div><strong>Log fast.</strong><p>Tasks, events and notes, one line each, from a bar that's always ready. Or say it out loud.</p></div></li>
+      <li><span class="mark" aria-hidden="true">&gt;</span><div><strong>Decide every night.</strong><p>A two-minute pass closes the day. An unfinished task is moved on purpose, scheduled to a day, or let go. It never slides forward unseen.</p></div></li>
+      <li><span class="mark" aria-hidden="true">&lt;</span><div><strong>Look ahead.</strong><p>A month page with its calendar, and a future log for the things that belong to later months.</p></div></li>
+      <li><span class="mark" aria-hidden="true">~</span><div><strong>Let things go.</strong><p>Striking a task is a decision too. The page keeps the mark, like ink.</p></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="kicker">What paper can't do</p>
+    <h2>The parts a notebook never could.</h2>
+    <div class="features">
+      <div class="feature"><h3>Spill</h3><p>Dump what's on your mind, typed or spoken, as messy as it comes. It comes back sorted into tasks, events and notes, with dates read from your own words. Nothing lands until you approve it.</p><span class="tag">Plus</span></div>
+      <div class="feature"><h3>The Sunday read</h3><p>Each week, a short reflection that has read every page: what you finished, what you keep moving, and one plain question about it. Written like a sharp friend, not a coach.</p><span class="tag">Plus</span></div>
+      <div class="feature"><h3>Collections that file themselves</h3><p>Notes and events find their way into the lists they belong to, as suggestions you accept or turn down.</p><span class="tag">Plus</span></div>
+      <div class="feature"><h3>Two quiet nudges</h3><p>Around 7am and 9pm, a count of what's waiting. Never your words on a lock screen.</p><span class="tag">Free</span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="proof">"I've closed 65 of my first 72 nights with it. The one task I kept moving is the one the Sunday read caught."</p>
+    <p class="proof-by">The person building it, who uses it every day.</p>
+  </section>
+
+  <section id="plans">
+    <p class="kicker">The plan</p>
+    <h2>The method is free. The help costs a little.</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <ul>
+          <li>The daily log and the evening ritual</li>
+          <li>Month and future logs, the calendar</li>
+          <li>Search and collections</li>
+          <li>Morning and evening nudges</li>
+        </ul>
+        <button class="btn btn-quiet" type="button" data-join="waitlist">Join the waitlist</button>
+      </div>
+      <div class="plan plus">
+        <h3>Plus</h3>
+        <div class="price">$5.99 <small>a month, or $49.99 a year</small></div>
+        <ul>
+          <li>Everything in Free</li>
+          <li>Spill, sorted for you</li>
+          <li>The Sunday read</li>
+          <li>Collections that file themselves</li>
+        </ul>
+        <button class="btn btn-accent" type="button" data-join="would-pay">I'd pay for Plus</button>
+        <p class="fine">No card, no charge. It tells me it's worth building, and you hear first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker">Questions</p>
+    <details><summary>When does it open?</summary><p>When it's ready for more than one person. Today it's a working app with one user. The waitlist hears first, and the waitlist decides whether it gets built for everyone.</p></details>
+    <details><summary>What does it run on?</summary><p>Any phone or computer with a browser, saved to your Home Screen like an app. An iPhone app is planned.</p></details>
+    <details><summary>Is "Night ink" the real name?</summary><p>It's a working title. The name may change before it opens.</p></details>
+    <details><summary>What happens to my email?</summary><p>It's stored with Tally, the form service, and used only to tell you when this opens or to ask you a question about it. No ads, no selling, no other lists. Ask and it's deleted.</p></details>
+  </section>
+
+  <footer>
+    <p><span data-name>Night ink</span> &middot; a working title &middot; 2026</p>
+  </footer>
+</main>
+
+<script>
+  // The two settings. NAME is the working title until the name is settled;
+  // TALLY_FORM is the Tally form id (the part after tally.so/r/).
+  // Until it's set, the buttons say so instead of failing silently.
+  const NAME = "Night ink";
+  const TALLY_FORM = "5XZdxd";
+
+  document.querySelectorAll("[data-name]").forEach((el) => {
+    el.textContent = el.classList.contains("wordmark") ? NAME.toLowerCase() : NAME;
+  });
+
+  // Each button opens the form with a hidden "intent" field: "waitlist" or
+  // "would-pay". That field is the test's second number (10%+ would pay).
+  function join(intent) {
+    if (!TALLY_FORM) {
+      alert("The waitlist form isn't connected yet.");
+      return;
+    }
+    const opts = { layout: "modal", width: 440, hiddenFields: { intent }, autoClose: 2500 };
+    if (window.Tally && typeof window.Tally.openPopup === "function") {
+      window.Tally.openPopup(TALLY_FORM, opts);
+    } else {
+      // Script blocked or not loaded: the form's own page, same hidden field.
+      location.href = "https://tally.so/r/" + TALLY_FORM + "?intent=" + encodeURIComponent(intent);
+    }
+  }
+  document.querySelectorAll("[data-join]").forEach((b) =>
+    b.addEventListener("click", () => join(b.dataset.join)),
+  );
+</script>
+<script async src="https://tally.so/widgets/embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+node_modules/
+.next/
+graph.json
+graphify-out/
