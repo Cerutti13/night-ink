@@ -1,7 +1,7 @@
 # night-ink — the waitlist page
 
-A static waitlist page for a nightly journal. "Night ink" is a working title.
-One `index.html`, no build step. Private context (the test it serves, the name
+A static waitlist page for Inkless, a nightly journal. ("Night ink" was its
+working title; the repo keeps the name.) One `index.html`, no build step. Private context (the test it serves, the name
 decision, pass lines) lives in Shane's vault, in the stub note
 `Hobbies & Projects/Night Ink Waitlist.md`, never in this public repo.
 
@@ -9,9 +9,8 @@ decision, pass lines) lives in Shane's vault, in the stub note
 
 - Signups go to a Tally form. Each button opens it with a hidden field
   `intent` = `waitlist` or `would-pay`. The "I'd pay" click takes no money.
-- Two settings at the bottom of `index.html`: `NAME` (the working title) and
-  `TALLY_FORM` (the id after `tally.so/r/`). Renaming = change `NAME` plus the
-  `<title>`, description and FAQ line that mention it.
+- Two settings at the bottom of `index.html`: `NAME` and `TALLY_FORM` (the id
+  after `tally.so/r/`). Renaming = change `NAME` plus the `<title>` and footer.
 
 ## Rules
 
@@ -21,7 +20,11 @@ decision, pass lines) lives in Shane's vault, in the stub note
   their owner. Describe the method ("the paper-notebook method").
 - The ritual card is drawn in HTML with example content, never a screenshot.
 - Claims must be true of the shipped app. Don't promise an iPhone app or a date.
-- `noindex` stays until the name is settled.
+- Inkless is a trademark (TM, never ®). Use it as a brand, never as a word:
+  "Inkless, a nightly journal", never "go inkless". The wordmark and the
+  footer carry TM. No "available now" claims while sign-up is invite-only.
+- `noindex` stays until inkless.page serves this page; then drop it and add
+  the canonical link (the comment in `<head>` says how).
 - Colours and `paper-grain.png` match the app's look; keep them in step.
 
 ## Run and publish

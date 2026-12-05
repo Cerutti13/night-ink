@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Working title until the name is cleared. Kept out of search until then:
-     the waitlist test runs on links, not search. Remove noindex at launch. -->
+<!-- Kept out of search until inkless.page serves this page; then drop
+     noindex and add <link rel="canonical" href="https://inkless.page/">. -->
 <meta name="robots" content="noindex">
-<title>Night ink: a journal that makes you decide</title>
+<title>Inkless: a journal that makes you decide</title>
 <meta name="description" content="A nightly journal on the paper-notebook method. Every open task gets a decision before the day closes. Not open yet: join the waitlist.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
@@ -167,7 +167,7 @@
 <body>
 <main>
   <header>
-    <span class="wordmark serif" data-name>night ink</span>
+    <span class="wordmark serif" data-name>inkless</span>
     <span class="pill">Not open yet</span>
   </header>
 
@@ -259,26 +259,34 @@
 
   <section>
     <p class="kicker">Questions</p>
-    <details><summary>When does it open?</summary><p>When it's ready for more than one person. Today it's a working app with one user. The waitlist hears first, and the waitlist decides whether it gets built for everyone.</p></details>
+    <details><summary>When does it open?</summary><p>When it's ready for more than one person. Today it's a working app with one user, and accounts for everyone are being built now. The waitlist hears first.</p></details>
     <details><summary>What does it run on?</summary><p>Any phone or computer with a browser, saved to your Home Screen like an app. An iPhone app is planned.</p></details>
-    <details><summary>Is "Night ink" the real name?</summary><p>It's a working title. The name may change before it opens.</p></details>
     <details><summary>What happens to my email?</summary><p>It's stored with Tally, the form service, and used only to tell you when this opens or to ask you a question about it. No ads, no selling, no other lists. Ask and it's deleted.</p></details>
   </section>
 
   <footer>
-    <p><span data-name>Night ink</span> &middot; a working title &middot; 2026</p>
+    <p><span data-name>Inkless</span>™ is a trademark of Saturated Machine, LLC &middot; 2026</p>
   </footer>
 </main>
 
 <script>
-  // The two settings. NAME is the working title until the name is settled;
+  // The two settings. NAME is the product's name, always used as a brand;
   // TALLY_FORM is the Tally form id (the part after tally.so/r/).
   // Until it's set, the buttons say so instead of failing silently.
-  const NAME = "Night ink";
+  const NAME = "Inkless";
   const TALLY_FORM = "5XZdxd";
 
+  // The wordmark is the lowercase name with TM; elsewhere the name stands as written.
   document.querySelectorAll("[data-name]").forEach((el) => {
-    el.textContent = el.classList.contains("wordmark") ? NAME.toLowerCase() : NAME;
+    if (el.classList.contains("wordmark")) {
+      el.textContent = NAME.toLowerCase();
+      const tm = document.createElement("sup");
+      tm.textContent = "™";
+      tm.style.fontSize = "0.45em";
+      el.appendChild(tm);
+    } else {
+      el.textContent = NAME;
+    }
   });
 
   // Each button opens the form with a hidden "intent" field: "waitlist" or
