@@ -23,8 +23,8 @@ decision, pass lines) lives in Shane's vault, in the stub note
 - Inkless is a trademark (TM, never ®). Use it as a brand, never as a word:
   "Inkless, a nightly journal", never "go inkless". The wordmark and the
   footer carry TM. No "available now" claims while sign-up is invite-only.
-- `noindex` stays until inkless.page serves this page; then drop it and add
-  the canonical link (the comment in `<head>` says how).
+- The page is in search since 2026-12-14 (served at www.inkless.page, the
+  canonical). Don't put `noindex` back without a reason.
 - Colours and `paper-grain.png` match the app's look; keep them in step.
 
 ## Run and publish
