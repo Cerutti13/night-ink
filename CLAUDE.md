@@ -9,6 +9,9 @@ decision, pass lines) lives in Shane's vault, in the stub note
 
 - Signups go to a Tally form. Each button opens it with a hidden field
   `intent` = `waitlist` or `would-pay`. The "I'd pay" click takes no money.
+- Source tracking: the buttons also send `utm_source`, `utm_campaign` (from
+  the page's link) and `ref` (the referring site's host), each only when
+  present. The Tally form must declare hidden fields with those names.
 - Two settings at the bottom of `index.html`: `NAME` and `TALLY_FORM` (the id
   after `tally.so/r/`). Renaming = change `NAME` plus the `<title>` and footer.
 

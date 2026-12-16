@@ -310,6 +310,27 @@
     }
   });
 
+  // Where the visitor came from, sent as hidden fields beside "intent":
+  // utm_source and utm_campaign from the link (the posts and ads tag them),
+  // and ref, the referring site's host, for untagged links. Tally records a
+  // hidden field only if the form declares one with the same name.
+  function clean(v) {
+    return (v || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 64);
+  }
+  const params = new URLSearchParams(location.search);
+  let refHost = "";
+  try {
+    if (document.referrer) {
+      const h = new URL(document.referrer).hostname;
+      if (h !== location.hostname) refHost = h.replace(/^www\./, "");
+    }
+  } catch (e) {}
+  const source = {
+    utm_source: clean(params.get("utm_source")),
+    utm_campaign: clean(params.get("utm_campaign")),
+    ref: clean(refHost),
+  };
+
   // Each button opens the form with a hidden "intent" field: "waitlist" or
   // "would-pay". That field is the test's second number (10%+ would pay).
   function join(intent) {
@@ -317,12 +338,14 @@
       alert("The waitlist form isn't connected yet.");
       return;
     }
-    const opts = { layout: "modal", width: 440, hiddenFields: { intent }, autoClose: 2500 };
+    const hidden = { intent };
+    for (const [k, v] of Object.entries(source)) if (v) hidden[k] = v;
+    const opts = { layout: "modal", width: 440, hiddenFields: hidden, autoClose: 2500 };
     if (window.Tally && typeof window.Tally.openPopup === "function") {
       window.Tally.openPopup(TALLY_FORM, opts);
     } else {
-      // Script blocked or not loaded: the form's own page, same hidden field.
-      location.href = "https://tally.so/r/" + TALLY_FORM + "?intent=" + encodeURIComponent(intent);
+      // Script blocked or not loaded: the form's own page, same hidden fields.
+      location.href = "https://tally.so/r/" + TALLY_FORM + "?" + new URLSearchParams(hidden);
     }
   }
   document.querySelectorAll("[data-join]").forEach((b) =>
