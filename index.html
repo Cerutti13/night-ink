@@ -84,6 +84,7 @@
   }
   .lede { margin: 20px 0 0; color: var(--ink-2); font-size: 1.1875rem; line-height: 1.55; text-wrap: pretty; }
   .ctas { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .cta-note { margin: 14px 0 0; color: var(--ink-2); font-size: 0.9375rem; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0;
@@ -159,6 +160,7 @@
   details p { margin: 10px 0 0; color: var(--ink-2); }
 
   .film { margin-top: 72px; }
+  .film-cta { justify-content: center; }
   .film-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #12141b; }
   .film-frame button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
   .film-frame button:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; border-radius: 16px; }
@@ -179,22 +181,22 @@
   </header>
 
   <div class="hero">
-    <h1>A journal that makes you decide.</h1>
-    <p class="lede">Every night, each open task gets a decision: done, moved forward, scheduled, or struck. Nothing carries over on its own. It's the paper-notebook method, with the paper taken out and the honesty kept in.</p>
+    <h1>Stop copying the same task to tomorrow.</h1>
+    <p class="lede"><span data-name>Inkless</span> is a nightly journal. Every night, you decide each open task: do it, move it, schedule it, or drop it. Nothing carries over on its own.</p>
     <div class="ctas">
       <button class="btn btn-accent" type="button" data-join="waitlist">Join the waitlist</button>
-      <a class="btn btn-quiet" href="#plans">See the price</a>
     </div>
+    <p class="cta-note">The journal is free. Plus is optional. You'll get an email when it opens.</p>
   </div>
 
   <div class="stage" aria-label="An example of the evening ritual">
-    <div class="card" role="img" aria-label="Example ritual card: the task 'Clean office', moved ten times, with four choices: done, migrate, schedule, strike.">
+    <div class="card" role="img" aria-label="Example ritual card: the task 'Fix the bike', moved ten times, with four choices: done, migrate, schedule, strike.">
       <div class="card-top"><span class="serif">Tonight</span><span>2 of 3</span></div>
       <div class="task"><span class="dot" aria-hidden="true"></span>
         <div>
-          <div class="task-text">Clean office</div>
+          <div class="task-text">Fix the bike</div>
           <div class="moved">moved 10 times</div>
-          <div class="reflect-q">Sunday's read asked: what in there don't you want to handle?</div>
+          <div class="reflect-q">Sunday's read asked: what's really stopping you?</div>
         </div>
       </div>
       <div class="choices" aria-hidden="true">
@@ -216,6 +218,9 @@
       </button>
     </div>
     <p class="caption">Plays from YouTube.</p>
+    <div class="ctas film-cta">
+      <button class="btn btn-accent" type="button" data-join="waitlist">Join the waitlist</button>
+    </div>
   </section>
 
   <section>
@@ -277,7 +282,7 @@
 
   <section>
     <p class="kicker">Questions</p>
-    <details><summary>When does it open?</summary><p>When it's ready for more than one person. Today it's a working app with one user, and accounts for everyone are being built now. The waitlist hears first.</p></details>
+    <details><summary>When does it open?</summary><p>A small group is testing it now. When it opens to everyone, the waitlist hears first.</p></details>
     <details><summary>What does it run on?</summary><p>Any phone or computer with a browser, saved to your Home Screen like an app. An iPhone app is planned.</p></details>
     <details><summary>What happens to my email?</summary><p>It's stored with Tally, the form service, and used only to tell you when this opens or to ask you a question about it. No ads, no selling, no other lists. Ask and it's deleted.</p></details>
   </section>
