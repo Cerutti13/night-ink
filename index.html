@@ -169,6 +169,8 @@
     background: rgba(18, 20, 27, 0.72); border: 1px solid rgba(236, 230, 218, 0.4); display: grid; place-items: center; }
   .film-frame button:hover .film-play { background: rgba(18, 20, 27, 0.9); }
   .film-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; }
+  .legal a { display: inline-flex; align-items: center; min-height: 44px; }
   footer { margin-top: 72px; color: var(--ink-3); font-size: 0.875rem; text-align: center; }
   .noscript { color: var(--ink-2); }
 </style>
@@ -286,10 +288,14 @@
     <p class="kicker">Questions</p>
     <details><summary>When does it open?</summary><p>A small group is testing it now. When it opens to everyone, the waitlist hears first.</p></details>
     <details><summary>What does it run on?</summary><p>Any phone or computer with a browser, saved to your Home Screen like an app. An iPhone app is planned.</p></details>
-    <details><summary>What happens to my email?</summary><p>It's stored with Tally, the form service, and used only to tell you when this opens or to ask you a question about it. No ads, no selling, no other lists. Ask and it's deleted.</p></details>
+    <details><summary>What happens to my email?</summary><p>It's stored with Tally, the form service, and used only to tell you when this opens or to ask you a question about it. No ads, no selling, no other lists. Ask and it's deleted. The <a href="https://app.inkless.page/privacy">privacy policy</a> has the rest.</p></details>
   </section>
 
   <footer>
+    <nav class="legal" aria-label="Legal">
+      <a href="https://app.inkless.page/privacy">Privacy</a>
+      <a href="https://app.inkless.page/health-data">Health data</a>
+    </nav>
     <p><span data-name>Inkless</span>™ is a trademark of Saturated Machine, LLC &middot; 2026</p>
   </footer>
 </main>
