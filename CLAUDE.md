@@ -14,6 +14,9 @@ decision, pass lines) lives in Shane's vault, in the stub note
   present. The Tally form must declare hidden fields with those names.
 - Two settings at the bottom of `index.html`: `NAME` and `TALLY_FORM` (the id
   after `tally.so/r/`). Renaming = change `NAME` plus the `<title>` and footer.
+- Privacy and Health data live in the app (`app.inkless.page/privacy` and
+  `/health-data`). This page links to them, each by its own name, and never
+  carries its own copy.
 
 ## Rules
 
