@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://www.inkless.page/">
 <title>Inkless: a journal that makes you decide</title>
-<meta name="description" content="A nightly journal on the paper-notebook method. Every open task gets a decision before the day closes. Not open yet: join the waitlist.">
+<meta name="description" content="A nightly journal on the paper-notebook method. Every open task gets a decision before the day closes. The journal is free.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f2ecdf" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12141b" media="(prefers-color-scheme: dark)">
@@ -73,7 +73,8 @@
   .wordmark { font-size: 1.75rem; font-weight: 400; letter-spacing: -0.01em; line-height: 1; }
   .pill {
     font-size: 0.875rem; color: var(--ink-2);
-    background: var(--chip); border-radius: 999px; padding: 6px 12px;
+    background: var(--chip); border-radius: 999px; padding: 0 16px;
+    display: inline-flex; align-items: center; min-height: 44px; text-decoration: none;
   }
 
   .hero { margin-top: 12vh; }
@@ -169,26 +170,25 @@
     background: rgba(18, 20, 27, 0.72); border: 1px solid rgba(236, 230, 218, 0.4); display: grid; place-items: center; }
   .film-frame button:hover .film-play { background: rgba(18, 20, 27, 0.9); }
   .film-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  footer { margin-top: 72px; color: var(--ink-3); font-size: 0.875rem; text-align: center; }
   .legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; }
   .legal a { display: inline-flex; align-items: center; min-height: 44px; }
-  footer { margin-top: 72px; color: var(--ink-3); font-size: 0.875rem; text-align: center; }
-  .noscript { color: var(--ink-2); }
 </style>
 </head>
 <body>
 <main>
   <header>
     <span class="wordmark serif" data-name>inkless</span>
-    <span class="pill">Not open yet</span>
+    <a class="pill" href="https://app.inkless.page/login">Sign in</a>
   </header>
 
   <div class="hero">
     <h1>Stop copying the same task to tomorrow.</h1>
     <p class="lede"><span data-name>Inkless</span> is a nightly journal. Every night, you decide each open task: do it, move it, schedule it, or drop it. Nothing carries over on its own.</p>
     <div class="ctas">
-      <button class="btn btn-accent" type="button" data-join="waitlist">Join the waitlist</button>
+      <a class="btn btn-accent" href="https://app.inkless.page/signup">Start your journal</a>
     </div>
-    <p class="cta-note">The journal is free. Plus is optional. You'll get an email when it opens.</p>
+    <p class="cta-note">The journal is free. Your first 14 days include Plus, no card needed.</p>
   </div>
 
   <div class="stage" aria-label="An example of the evening ritual">
@@ -221,7 +221,7 @@
     </div>
     <p class="caption">Plays from YouTube.</p>
     <div class="ctas film-cta">
-      <button class="btn btn-accent" type="button" data-join="waitlist">Join the waitlist</button>
+      <a class="btn btn-accent" href="https://app.inkless.page/signup">Start your journal</a>
     </div>
   </section>
 
@@ -267,7 +267,7 @@
           <li>Your week, in your words</li>
           <li>Morning and evening nudges</li>
         </ul>
-        <button class="btn btn-quiet" type="button" data-join="waitlist">Join the waitlist</button>
+        <a class="btn btn-quiet" href="https://app.inkless.page/signup">Start free</a>
       </div>
       <div class="plan plus">
         <h3>Plus</h3>
@@ -278,34 +278,35 @@
           <li>The Sunday read</li>
           <li>Lists that file themselves</li>
         </ul>
-        <button class="btn btn-accent" type="button" data-join="would-pay">I'd pay for Plus</button>
-        <p class="fine">No card, no charge. It tells me it's worth building, and you hear first.</p>
+        <a class="btn btn-accent" href="https://app.inkless.page/signup">Try Plus for 14 days</a>
+        <p class="fine">Every new account gets it. No card, and nothing is charged unless you choose Plus.</p>
       </div>
     </div>
   </section>
 
   <section>
     <p class="kicker">Questions</p>
-    <details><summary>When does it open?</summary><p>A small group is testing it now. When it opens to everyone, the waitlist hears first.</p></details>
-    <details><summary>What does it run on?</summary><p>Any phone or computer with a browser, saved to your Home Screen like an app. An iPhone app is planned.</p></details>
-    <details><summary>What happens to my email?</summary><p>It's stored with Tally, the form service, and used only to tell you when this opens or to ask you a question about it. No ads, no selling, no other lists. Ask and it's deleted. The <a href="https://app.inkless.page/privacy">privacy policy</a> has the rest.</p></details>
+    <details><summary>What happens after 14 days?</summary><p>Plus turns off and the journal stays free, with everything you wrote still in it. If you want Plus, you choose it then. Nothing is charged on its own.</p></details>
+    <details><summary>What does it run on?</summary><p>Any phone or computer with a browser, saved to your Home Screen like an app. iPhone and Android apps are on the way.</p></details>
+    <details><summary>Can I leave with my journal?</summary><p>Yes. Settings has a download of everything you wrote, and a button that deletes your account. The <a href="https://app.inkless.page/privacy">privacy policy</a> says what's kept and why.</p></details>
+    <details><summary>I joined the waitlist. What happens to my email?</summary><p>It's stored with Tally, the form service, and with Resend, which sends our email. It's used only to tell you this opened or to ask you a question about it. No ads, no selling, no other lists. Write to <a href="mailto:hello@inkless.page">hello@inkless.page</a> and it's deleted.</p></details>
   </section>
 
   <footer>
     <nav class="legal" aria-label="Legal">
+      <a href="https://app.inkless.page/terms">Terms</a>
       <a href="https://app.inkless.page/privacy">Privacy</a>
+      <a href="https://app.inkless.page/refunds">Refunds</a>
       <a href="https://app.inkless.page/health-data">Health data</a>
+      <a href="https://app.inkless.page/delete-account">Delete your account</a>
     </nav>
-    <p><span data-name>Inkless</span>™ is a trademark of Saturated Machine, LLC &middot; 2026</p>
+    <p><span data-name>Inkless</span>™ is a trademark of Saturated Machine, LLC</p>
   </footer>
 </main>
 
 <script>
-  // The two settings. NAME is the product's name, always used as a brand;
-  // TALLY_FORM is the Tally form id (the part after tally.so/r/).
-  // Until it's set, the buttons say so instead of failing silently.
+  // NAME is the product's name, always used as a brand.
   const NAME = "Inkless";
-  const TALLY_FORM = "5XZdxd";
   // FILM_YT is the launch film's YouTube video id. Empty = the film section stays hidden.
   // Nothing loads from YouTube until the visitor presses play (youtube-nocookie).
   const FILM_YT = "nm7vpv8yP9Y";
@@ -323,48 +324,6 @@
     }
   });
 
-  // Where the visitor came from, sent as hidden fields beside "intent":
-  // utm_source and utm_campaign from the link (the posts and ads tag them),
-  // and ref, the referring site's host, for untagged links. Tally records a
-  // hidden field only if the form declares one with the same name.
-  function clean(v) {
-    return (v || "").toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 64);
-  }
-  const params = new URLSearchParams(location.search);
-  let refHost = "";
-  try {
-    if (document.referrer) {
-      const h = new URL(document.referrer).hostname;
-      if (h !== location.hostname) refHost = h.replace(/^www\./, "");
-    }
-  } catch (e) {}
-  const source = {
-    utm_source: clean(params.get("utm_source")),
-    utm_campaign: clean(params.get("utm_campaign")),
-    ref: clean(refHost),
-  };
-
-  // Each button opens the form with a hidden "intent" field: "waitlist" or
-  // "would-pay". That field is the test's second number (10%+ would pay).
-  function join(intent) {
-    if (!TALLY_FORM) {
-      alert("The waitlist form isn't connected yet.");
-      return;
-    }
-    const hidden = { intent };
-    for (const [k, v] of Object.entries(source)) if (v) hidden[k] = v;
-    const opts = { layout: "modal", width: 440, hiddenFields: hidden, autoClose: 2500 };
-    if (window.Tally && typeof window.Tally.openPopup === "function") {
-      window.Tally.openPopup(TALLY_FORM, opts);
-    } else {
-      // Script blocked or not loaded: the form's own page, same hidden fields.
-      location.href = "https://tally.so/r/" + TALLY_FORM + "?" + new URLSearchParams(hidden);
-    }
-  }
-  document.querySelectorAll("[data-join]").forEach((b) =>
-    b.addEventListener("click", () => join(b.dataset.join)),
-  );
-
   if (FILM_YT) {
     const film = document.getElementById("film");
     film.hidden = false;
@@ -378,6 +337,5 @@
     });
   }
 </script>
-<script async src="https://tally.so/widgets/embed.js"></script>
 </body>
 </html>
